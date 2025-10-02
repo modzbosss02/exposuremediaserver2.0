@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Shoot Tracker Pro">
+    <meta name="description" content="Professional Free Shoots Campaign Tracker - Scale your videography business with AI-powered insights">
+    
+    <title>Shoot Tracker Pro</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+    <link rel="apple-touch-icon" sizes="152x152" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+    <link rel="apple-touch-icon" sizes="167x167" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="app.js" as="script">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">🎥</div>
+            <div class="loading-text">Shoot Tracker Pro</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offline Indicator -->
+    <div class="offline-indicator" id="offlineIndicator">
+        <div class="offline-content">
+            <span class="offline-icon">📱</span>
+            <span class="offline-text">You're offline - Data will sync when connection returns</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <span class="logo-icon">🎥</span>
+                    <div class="logo-text">
+                        <h1>Shoot Tracker Pro</h1>
+                        <p>AI-Powered Campaign Manager</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="syncBtn" title="Sync Data">
+                        <span class="btn-icon">🔄</span>
+                    </button>
+                    <button class="header-btn" id="settingsBtn" title="Settings">
+                        <span class="btn-icon">⚙️</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard">
+                <div class="dashboard">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalProspects">0</div>
+                                <div class="stat-label">Total Prospects</div>
+                                <div class="stat-trend" id="prospectsTrend">+0%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="shootsScheduled">0</div>
+                                <div class="stat-label">Scheduled</div>
+                                <div class="stat-trend" id="scheduledTrend">+0%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="shootsCompleted">0</div>
+                                <div class="stat-label">Completed</div>
+                                <div class="stat-trend" id="completedTrend">+0%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="retainerConversions">0</div>
+                                <div class="stat-label">Conversions</div>
+                                <div class="stat-trend" id="conversionsTrend">+0%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="500">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="conversionRate">0%</div>
+                                <div class="stat-label">Success Rate</div>
+                                <div class="stat-trend" id="rateTrend">+0%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="600">
+                            <div class="stat-icon">💵</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="monthlyRevenue">$0</div>
+                                <div class="stat-label">Monthly Revenue</div>
+                                <div class="stat-trend" id="revenueTrend">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <div class="quick-action" onclick="navigateTo('prospects')" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="quick-action-icon">📋</div>
+                            <div class="quick-action-text">View Prospects</div>
+                            <div class="quick-action-subtitle">Manage your pipeline</div>
+                        </div>
+                        <div class="quick-action" onclick="navigateTo('add')" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="quick-action-icon">➕</div>
+                            <div class="quick-action-text">Add Prospect</div>
+                            <div class="quick-action-subtitle">New lead</div>
+                        </div>
+                        <div class="quick-action" onclick="navigateTo('templates')" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="quick-action-icon">📧</div>
+                            <div class="quick-action-text">Email Templates</div>
+                            <div class="quick-action-subtitle">AI-powered</div>
+                        </div>
+                        <div class="quick-action" onclick="navigateTo('analytics')" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="quick-action-icon">📊</div>
+                            <div class="quick-action-text">Analytics</div>
+                            <div class="quick-action-subtitle">Deep insights</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Prospects -->
+                    <div class="recent-prospects" data-aos="fade-up" data-aos-delay="700">
+                        <div class="section-header">
+                            <h3>Recent Prospects</h3>
+                            <button class="view-all-btn" onclick="navigateTo('prospects')">View All</button>
+                        </div>
+                        <div id="recentProspectsList">
+                            <div class="empty-state">
+                                <div class="empty-icon">📝</div>
+                                <div class="empty-text">No prospects yet</div>
+                                <div class="empty-subtitle">Add your first prospect to get started!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prospects Page -->
+            <div class="page" id="prospects">
+                <div class="dashboard">
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>📋 All Prospects</h2>
+                            <div class="section-actions">
+                                <div class="filter-group">
+                                    <select id="statusFilter" class="filter-select">
+                                        <option value="">All Status</option>
+                                        <option value="new">New</option>
+                                        <option value="contacted">Contacted</option>
+                                        <option value="scheduled">Scheduled</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="converted">Converted</option>
+                                    </select>
+                                    <select id="priorityFilter" class="filter-select">
+                                        <option value="">All Priority</option>
+                                        <option value="high">High</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" onclick="navigateTo('add')">
+                                    <span class="btn-icon">➕</span>
+                                    Add Prospect
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="prospect-table">
+                                <thead>
+                                    <tr>
+                                        <th>Business</th>
+                                        <th>Contact</th>
+                                        <th>Type</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prospectTableBody">
+                                    <tr>
+                                        <td colspan="6" class="empty-table">
+                                            <div class="empty-state">
+                                                <div class="empty-icon">📝</div>
+                                                <div class="empty-text">No prospects added yet</div>
+                                                <div class="empty-subtitle">Add your first prospect to get started!</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Prospect Page -->
+            <div class="page" id="add">
+                <div class="dashboard">
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>➕ Add New Prospect</h2>
+                            <button class="btn btn-secondary" onclick="navigateTo('prospects')">
+                                <span class="btn-icon">←</span>
+                                Back
+                            </button>
+                        </div>
+                        <form id="prospectForm" class="prospect-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="businessName">Business Name *</label>
+                                    <input type="text" id="businessName" class="form-control" placeholder="Enter business name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactName">Contact Name *</label>
+                                    <input type="text" id="contactName" class="form-control" placeholder="Enter contact name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" class="form-control" placeholder="Enter email address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-control" placeholder="Enter phone number">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessType">Business Type</label>
+                                    <select id="businessType" class="form-control">
+                                        <option value="">Select business type</option>
+                                        <option value="real-estate">Real Estate</option>
+                                        <option value="restaurant">Restaurant</option>
+                                        <option value="event-venue">Event Venue</option>
+                                        <option value="fitness">Fitness/Wellness</option>
+                                        <option value="retail">Retail</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="priority">Priority</label>
+                                    <select id="priority" class="form-control">
+                                        <option value="medium">Medium Priority</option>
+                                        <option value="high">High Priority</option>
+                                        <option value="low">Low Priority</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">Notes</label>
+                                <textarea id="notes" class="form-control" placeholder="Add any relevant notes (unique features, best contact time, etc.)" rows="4"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="btn-icon">➕</span>
+                                    Add Prospect
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates Page -->
+            <div class="page" id="templates">
+                <div class="dashboard">
+                    <div class="section">
+                        <h2>📧 AI-Powered Email Templates</h2>
+                        <div class="templates">
+                            <div class="template-card" data-aos="fade-up" data-aos-delay="100">
+                                <div class="template-header">
+                                    <div class="template-icon">🏠</div>
+                                    <h3>Real Estate Agent</h3>
+                                    <div class="template-badge">Popular</div>
+                                </div>
+                                <div class="template-preview">
+                                    <div class="preview-subject">
+                                        <strong>Subject:</strong> FREE Drone Video for [Property] - Showcase Your Listing Like Never Before
+                                    </div>
+                                    <div class="preview-body">
+                                        <strong>Body:</strong> Hi [Name], I noticed your listing at [Address] and thought you'd love to see it from a stunning aerial perspective...
+                                    </div>
+                                </div>
+                                <div class="template-actions">
+                                    <button class="btn btn-small" onclick="copyTemplate('realEstate')">
+                                        <span class="btn-icon">📋</span>
+                                        Copy Template
+                                    </button>
+                                    <button class="btn btn-small btn-secondary" onclick="previewTemplate('realEstate')">
+                                        <span class="btn-icon">👁️</span>
+                                        Preview
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="template-card" data-aos="fade-up" data-aos-delay="200">
+                                <div class="template-header">
+                                    <div class="template-icon">🍽️</div>
+                                    <h3>Restaurant/Venue</h3>
+                                    <div class="template-badge">High Convert</div>
+                                </div>
+                                <div class="template-preview">
+                                    <div class="preview-subject">
+                                        <strong>Subject:</strong> Transform Your Venue Marketing with FREE Cinematic Footage
+                                    </div>
+                                    <div class="preview-body">
+                                        <strong>Body:</strong> Hi [Name], Your venue has incredible visual potential, and I'd love to help you showcase it...
+                                    </div>
+                                </div>
+                                <div class="template-actions">
+                                    <button class="btn btn-small" onclick="copyTemplate('restaurant')">
+                                        <span class="btn-icon">📋</span>
+                                        Copy Template
+                                    </button>
+                                    <button class="btn btn-small btn-secondary" onclick="previewTemplate('restaurant')">
+                                        <span class="btn-icon">👁️</span>
+                                        Preview
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="template-card" data-aos="fade-up" data-aos-delay="300">
+                                <div class="template-header">
+                                    <div class="template-icon">🏢</div>
+                                    <h3>General Business</h3>
+                                </div>
+                                <div class="template-preview">
+                                    <div class="preview-subject">
+                                        <strong>Subject:</strong> FREE Professional Video for [Business] - 30-Second Social Media Teaser
+                                    </div>
+                                    <div class="preview-body">
+                                        <strong>Body:</strong> Hi [Name], I'm offering complimentary promotional videos to select [City] businesses...
+                                    </div>
+                                </div>
+                                <div class="template-actions">
+                                    <button class="btn btn-small" onclick="copyTemplate('general')">
+                                        <span class="btn-icon">📋</span>
+                                        Copy Template
+                                    </button>
+                                    <button class="btn btn-small btn-secondary" onclick="previewTemplate('general')">
+                                        <span class="btn-icon">👁️</span>
+                                        Preview
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page" id="analytics">
+                <div class="dashboard">
+                    <div class="section">
+                        <h2>📊 Analytics Dashboard</h2>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h3>Conversion Funnel</h3>
+                                <div class="funnel-chart" id="funnelChart">
+                                    <!-- Funnel visualization will be generated here -->
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <h3>Monthly Trends</h3>
+                                <div class="trend-chart" id="trendChart">
+                                    <!-- Trend chart will be generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+            <div class="nav-item active" onclick="navigateTo('dashboard')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-text">Dashboard</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('prospects')">
+                <div class="nav-icon">📋</div>
+                <div class="nav-text">Prospects</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('add')">
+                <div class="nav-icon">➕</div>
+                <div class="nav-text">Add</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('templates')">
+                <div class="nav-icon">📧</div>
+                <div class="nav-text">Templates</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('analytics')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-text">Analytics</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Status Update Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Prospect Status</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="newStatus">New Status</label>
+                    <select id="newStatus" class="form-control">
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="completed">Completed</option>
+                        <option value="converted">Converted</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="lastContactDate">Last Contact Date</label>
+                    <input type="date" id="lastContactDate" class="form-control">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="updateStatus()">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Preview Modal -->
+    <div id="templateModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Email Template Preview</h2>
+                <button class="close" onclick="closeTemplateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="templatePreviewContent">
+                    <!-- Template content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeTemplateModal()">Close</button>
+                <button class="btn btn-primary" onclick="copyCurrentTemplate()">
+                    <span class="btn-icon">📋</span>
+                    Copy Template
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

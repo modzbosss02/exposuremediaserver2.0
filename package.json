@@ -1,0 +1,52 @@
+{
+  "name": "shoot-tracker-pro",
+  "version": "2.0.0",
+  "description": "Professional Free Shoots Campaign Tracker - Scale your videography business with AI-powered insights",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build step required for static PWA'",
+    "deploy": "netlify deploy --prod",
+    "deploy:preview": "netlify deploy"
+  },
+  "keywords": [
+    "pwa",
+    "progressive-web-app",
+    "videography",
+    "business",
+    "tracker",
+    "campaign",
+    "prospects",
+    "analytics",
+    "glassmorphism",
+    "modern-ui"
+  ],
+  "author": "Shoot Tracker Pro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/shoot-tracker-pro.git"
+  },
+  "homepage": "https://shoot-tracker-pro.netlify.app",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "pwa": {
+    "name": "Shoot Tracker Pro",
+    "short_name": "ShootTracker",
+    "theme_color": "#00d4ff",
+    "background_color": "#000000",
+    "display": "standalone",
+    "orientation": "portrait-primary"
+  }
+}
